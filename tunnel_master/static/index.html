@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VS Code Tunnel Master</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <a class="brand" href="/" aria-label="Tunnel Master 홈"><span class="mark" aria-hidden="true">T</span><span>Tunnel Master<small>UBUNTU · LOCAL CONTROL</small></span></a>
+    <span class="local">이 컴퓨터에서 관리</span>
+  </header>
+  <main>
+    <div class="intro"><p class="eyebrow">VS CODE REMOTE TUNNEL</p><h1>개발 환경을<br>연결된 상태로.</h1><p>설치한 터널의 상태를 확인하고, 필요한 작업을 직접 실행하세요.</p></div>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="login" class="panel login-panel" aria-labelledby="login-title">
+      <div><span class="section-label">로컬 관리</span><h2 id="login-title">관리 키로 열기</h2><p>이 Ubuntu 계정의 터미널에서 아래 명령으로 키를 확인하세요.</p><code>~/.local/bin/vscode-tunnel-master token</code><p class="hint">GitHub 비밀번호나 VS Code 인증 코드를 입력하는 곳이 아닙니다.</p></div>
+      <form id="login-form"><label for="token">관리 키</label><input id="token" name="token" type="password" autocomplete="off" required spellcheck="false" placeholder="이 컴퓨터의 관리 키"><button type="submit">상태 확인</button></form>
+    </section>
+    <section id="dashboard" hidden aria-label="터널 관리">
+      <div class="dashboard-heading"><h2>내 터널</h2><div class="toolbar"><button id="refresh" class="secondary">새로고침</button><button id="logout" class="text-button">관리 화면 잠금</button></div></div>
+      <article class="panel status-panel">
+        <div class="status-top"><span id="state-label" class="badge" data-state="unknown">확인 중</span><span id="updated" class="hint">아직 확인하지 않음</span></div>
+        <h3 id="tunnel-name">터널 이름</h3><p id="detail">현재 상태를 확인하고 있습니다.</p>
+        <div class="metrics"><div><span>사용자 서비스</span><strong id="service-state">—</strong></div><div><span>터널 프로세스</span><strong id="process-count">—</strong></div><div><span>TCP 연결</span><strong id="socket-count">—</strong></div></div>
+        <div class="actions"><a id="open-tunnel" class="button" target="_blank" rel="noopener noreferrer" hidden>VS Code 열기</a><button id="start" class="secondary" data-action="start">시작</button><button id="restart" class="secondary" data-action="restart">재시작</button><button id="stop" class="danger" data-action="stop">중지</button></div>
+        <p class="hint">로컬 연결 상태를 표시합니다. 실제 접속은 VS Code에서 같은 인증 계정으로 확인하세요.</p>
+      </article>
+      <div class="lower-grid"><article class="panel"><span class="section-label">자동 복구</span><h3>잠깐의 끊김은 기다립니다</h3><p>연속 2회 연결 실패를 확인한 뒤 재시작합니다. 재시작 간격은 최소 15분이며, 직접 중지한 서비스와 인증이 필요한 터널은 자동으로 시작하지 않습니다.</p><p id="watchdog-detail" class="hint"></p></article>
+      <article class="panel"><span class="section-label">처음 연결하거나 재인증할 때</span><h3>본인 계정으로 등록하세요</h3><p>터미널에서 실행하고 GitHub 또는 Microsoft의 인증 안내를 따르세요.</p><code id="register-command">~/.local/bin/vscode-tunnel-master register --name my-ubuntu --provider github --accept-server-license-terms</code><p class="hint">인증이 거부된 경우에만 <code>--reauth</code>를 추가합니다.</p></article></div>
+    </section>
+  </main>
+  <footer><span>VS Code Tunnel Master <span id="version">0.1.0</span></span><span>사용자 계정 · 로컬 관리 · 공식 VS Code CLI</span></footer>
+</div>
+<dialog id="confirm"><form method="dialog"><h2 id="confirm-title">터널을 재시작할까요?</h2><p>현재 VS Code 연결이 끊어집니다. 터널 안에서 실행한 작업도 영향을 받을 수 있으니 저장한 뒤 진행하세요.</p><div class="actions"><button value="cancel" class="secondary">취소</button><button value="confirm">실행</button></div></form></dialog>
+</body>
+</html>

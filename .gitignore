@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+localfiles/
+dist/*
+!dist/vscode-tunnel-master-*.tar.gz
+!dist/vscode-tunnel-master-*.tar.gz.sha256
